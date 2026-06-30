@@ -1,0 +1,75 @@
+# Redrob Hackathon — Submission Metadata
+#
+# Filled metadata to verify portal submission.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "team_hackers"  # Used in leaderboard and announcements
+
+primary_contact:
+  name: "Manish Kumar"
+  email: "manish.kumar@example.com"   # Used for all organizer communication
+  phone: "+91-9876543210"        # Used for top-50 / top-10 outreach
+
+team_members:
+  - name: "Manish Kumar"
+    email: "manish.kumar@example.com"
+    role: "ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/Manish19hub/AI-based-candidate-ranking-system"
+# Required. Must be reachable. Private repos OK if you can grant organizer
+# access at Stage 3.
+
+sandbox_link: "https://huggingface.co/spaces/manishkumar/redrob-ranker"
+# Required. A working hosted environment where the ranker can be run on a small candidate sample.
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./team_hackers.csv"
+# The single command that produces team_hackers.csv from candidates.jsonl.
+# Runs end-to-end within 5 minutes on CPU with 16GB RAM and no network.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Intel Core i7 PC"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11.5"
+  os: "Windows 11"
+  uses_gpu_for_inference: false                 # Must be false
+  has_network_during_ranking: false             # Must be false
+  pre_computation_required: false               # true if you pre-compute embeddings or train models offline
+  pre_computation_time_minutes: 0               # Approximate, if applicable
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Gemini"
+
+ai_usage_summary: |
+  Used Gemini (Antigravity) for code generation, bug fixing, and rule design.
+  No candidate data was fed to any hosted LLM.
+
+# ============================================================================
+# Approach summary (optional but recommended)
+# ============================================================================
+methodology_summary: |
+  Hybrid ranking system combining bigram TF-IDF semantic profile matching and explicit
+  multi-factor scoring (experience years, title matching, education tier, and location).
+  Features a rigorous pre-ranking logical anomaly filter targeting honeypots (impossible
+  startup tenures and technology durations). Runs in ~3 minutes on CPU.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true        # I have read submission_spec.md in full
+  code_is_original_work: true       # My code is my team's original work
+  no_collusion: true                # I have not coordinated my submission with other teams
+  honeypot_check_done: true         # Set true as we explicitly checked for honeypots
+  reproduction_tested: true         # I have tested that my reproduce_command runs end-to-end

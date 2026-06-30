@@ -1,0 +1,14 @@
+# Ignore large dataset files
+candidates.jsonl
+candidates.jsonl.gz
+sample_candidates.json
+
+# Ignore temporary and cache files
+__pycache__/
+*.pyc
+*.pyo
+*.log
+
+# Ignore local system files
+.DS_Store
+Thumbs.db
